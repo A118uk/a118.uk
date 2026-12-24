@@ -3,9 +3,10 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
 <meta name="robots" content="noarchive"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WERK</title>
 <style>
-<!--
+
 @font-face {
   font-family: 'edoregular';
   src: url('edo-webfont.woff') format('woff');
@@ -69,7 +70,7 @@ a {
 .werk {
   font-family: 'edoregular', sans-serif;
   font-size: 15em;
-  line-height: 0%;
+  height: 0; line-height: 0%;
   color: rgb(218, 218, 71);
   padding-top: 10%;
   position: relative;
@@ -77,10 +78,10 @@ a {
   animation: shake .7s;
   animation-iteration-count: infinite; 
 }
-.bitch {
+.werk2 {
   font-family: 'edoregular', sans-serif;
   font-size: 5em;
-  line-height: 0%;
+  height: 0; line-height: 0%;
   color: #e64e89;
   position: relative;
   animation: shake .7s;
@@ -88,7 +89,39 @@ a {
   animation-iteration-count: infinite;
   margin-top: -20%;
 }
--->
+.content { transition: opacity .32s; }
+.content button {
+  border: none;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+  display: block;
+  margin: auto;
+}
+.working .content { opacity: 0; pointer-events: none; }
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  visibility: hidden;
+  touch-action: manipulation;
+}
+.working canvas { visibility: visible; }
+.working .werk { animation-play-state: paused; }
+@media (max-width: 550px), (max-height: 600px) {
+  .werk { font-size: min(40vw, 40vh); padding-top: 0; margin-top: 40vh; }
+  .stripe { margin-top: min(35vw, 35vh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .werk { animation: none; }
+}
+#status { color: #e64e89; text-align: center; font: 1rem monospace; }
 </style>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -98,9 +131,13 @@ a {
 
 <body>
   <div class="content">
-  <p class="werk">WERK</p>
-  <p class="bitch">bitch</p>
+  <p class="werk"><button aria-label="Play WERK">WERK</button></p>
   <p class="stripe"></p>
   </div>
+  <p id="status" role="status"></p>
+  <audio src="WERK.opus" preload="auto"></audio>
+  <canvas role="button" tabindex="-1" aria-label="Pause WERK"></canvas>
+  <script src="rhythm.js"></script>
+  <script src="video.js"></script>
 </body>
 </html>
